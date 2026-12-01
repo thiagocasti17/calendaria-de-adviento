@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b202d">
+<title>Nuestro diciembre ❤️</title>
+<style>
+:root{--wine:#542432;--wine2:#713747;--cream:#f7efe4;--paper:#fffaf2;--gold:#c39a61;--ink:#39262a;--muted:#8a7470;--line:#e8d8c8}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 10% 0%,#fff9ef 0,#f3e7d9 45%,#ead8c9 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}
+.hero{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#3d1b27,#6a3443 65%,#8a5960);color:#fff5e9;border:1px solid #b88c61;border-radius:28px;padding:38px 22px 30px;box-shadow:0 18px 50px #4b202d22}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d7b77e;font-size:30px;opacity:.65}.hero:before{left:8%;top:18%}.hero:after{right:9%;bottom:16%}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#e4c99f}.hero h1{font-size:clamp(34px,7vw,58px);font-weight:normal;margin:12px 0 10px}.hero p{max-width:560px;margin:0 auto;color:#f0dfd2;line-height:1.65;font-size:16px}.heart{color:#e6b5aa}
+.counter{display:flex;justify-content:center;gap:10px;margin:24px auto 0;flex-wrap:wrap}.pill{border:1px solid #c39a6177;border-radius:999px;padding:9px 15px;font:12px Arial,sans-serif;color:#f5e5d1;background:#ffffff0c}
+.section-head{text-align:center;margin:34px 0 18px}.section-head h2{font-size:27px;font-weight:normal;margin:0 0 7px}.section-head p{font:13px Arial,sans-serif;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.day{position:relative;min-height:128px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(160deg,#fffdf8,#f5e9dc);box-shadow:0 5px 16px #5424320c;padding:15px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--wine);cursor:pointer;transition:.2s}
+.day:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 10px 22px #5424321b;border-color:var(--gold)}
+.day:disabled{cursor:not-allowed;opacity:.64;background:linear-gradient(160deg,#f2e9df,#e9ddd1)}
+.day .num{font:11px Arial,sans-serif;letter-spacing:.15em;color:var(--muted)}.day .symbol{font-size:27px;color:var(--gold)}.day .label{font-size:14px;text-align:center}.day .state{font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.day.today{outline:2px solid var(--gold);outline-offset:2px}.day.opened{background:linear-gradient(160deg,#fffaf0,#f0dfc9)}.day.opened .state{color:#54745b}.day.locked .symbol{color:#a58c83}
+.note{text-align:center;font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:18px auto 0;max-width:600px}
+.footer{text-align:center;margin-top:36px;color:var(--muted);font-size:13px}.footer span{color:var(--wine)}
+.overlay{position:fixed;inset:0;background:#211419b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.show{display:flex}
+.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--gold);border-radius:23px;padding:27px 23px 24px;box-shadow:0 25px 80px #160b0e66;position:relative;text-align:center}
+.close{position:absolute;right:13px;top:11px;border:0;background:transparent;color:var(--muted);font:25px Arial;cursor:pointer}.modal .dayno{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}.modal h2{font-size:30px;font-weight:normal;color:var(--wine);margin:10px 0 15px}.modal .body{font-size:17px;line-height:1.75;white-space:pre-line}.modal img{max-width:100%;max-height:290px;object-fit:cover;border-radius:13px;margin:8px 0 14px;border:1px solid var(--line)}.modal .small{font:12px Arial,sans-serif;color:var(--muted);margin-top:18px}
+.primary{display:inline-block;margin-top:20px;background:var(--wine);color:#fff5e9;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+@media(max-width:650px){.wrap{padding:15px 12px 40px}.hero{padding:32px 17px 25px;border-radius:21px}.grid{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:112px;padding:11px 6px}.day .label{font-size:12px}.section-head{margin-top:27px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">1 al 24 de diciembre · 2026</div>
+    <h1>Nuestro diciembre <span class="heart">♥</span></h1>
+    <div class="eyebrow" style="margin:4px 0 12px;font-size:12px;letter-spacing:.12em">Para mi Gordita</div>
+    <p>Para mi Gordita: preparé 24 pequeñas sorpresas para vos. Algunas son recuerdos, otras son juegos y otras son momentos que quiero compartir. Una por día, hasta Navidad. ♥</p>
+    <div class="counter">
+      <div class="pill" id="dateLabel">Cargando fecha…</div>
+      <div class="pill" id="progress">0 de 24 sorpresas abiertas</div>
+    </div>
+  </header>
+  <section class="section-head">
+    <h2>Una sorpresa para cada día</h2>
+    <p>Tocá la casilla del día. Las próximas se abrirán cuando llegue su fecha.</p>
+  </section>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">Un pequeño recordatorio: cada día tiene su momento. Volvé mañana para descubrir la próxima sorpresa. <span style="color:#a34b5d">♥</span></p>
+  <footer class="footer">Hecho con mucho amor, especialmente para vos. <span>♥</span></footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="modal">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="dayno" id="modalDay"></div>
+    <h2 id="modalTitle"></h2>
+    <div id="modalImage"></div>
+    <div class="body" id="modalBody"></div>
+    <div class="small" id="modalExtra"></div>
+    <button class="primary" id="done">Guardar este recuerdo ♥</button>
+  </article>
+</div>
+<script>
+/*
+  PERSONALIZACIÓN:
+  - Cambiá los textos de title y body dentro de surprises.
+  - Ya agregué tus tres fotos en los días 3, 10 y 16. Para agregar otra, poné image: "fotos/nombre.jpg" en el día elegido.
+  - Creá una carpeta llamada "fotos" junto a este index.html y guardá allí las imágenes.
+  - La fecha se controla con el reloj local del dispositivo (Argentina).
+*/
+const YEAR = 2026;
+const surprises = [
+ {title:"El comienzo",body:"¡Feliz 1 de diciembre, amor!\\n\\nEste año quería hacer algo diferente para vos. Preparé 24 pequeñas sorpresas, una para cada día, para recordarte cuánto te amo y lo feliz que me hace compartir mi vida con vos.\\n\\nOjalá disfrutes este pequeño viaje. Te amo. ♥",kind:"✉"},
+ {title:"Algo dulce",body:"Hoy toca algo rico. Tu misión es reclamar tu chocolate favorito. Porque siempre merecés algo dulce… y muchos besos.",kind:"🍫",extra:"Vale por tu chocolate favorito."},
+ {title:"Un recuerdo nuestro",body:"Hay fotos que guardan mucho más que una imagen: guardan un momento, una sensación y una parte de nuestra historia.\\n\\nEsta es una de mis favoritas de nosotros, Gordita. ♥",kind:"📷",image:"fotos/foto-1.jpg"},
+ {title:"Vale por mimos",body:"Este vale se puede canjear por un masaje, abrazos largos y todos los mimos que quieras. No tiene vencimiento. ♥",kind:"♡"},
+ {title:"Nuestra canción",body:"Hoy preparé una playlist con canciones que me hacen pensar en vos y en nosotros.\\n\\nPegá aquí el enlace de Spotify cuando la personalices.",kind:"♫",extra:"Reemplazá este texto por el link de tu playlist."},
+ {title:"Día goloso",body:"Hoy tenés permitido elegir tus golosinas favoritas. Yo invito. La única condición es que compartas algún dulce conmigo. ♥",kind:"🍬"},
+ {title:"Doce razones",body:"Hoy quiero que tengas 12 papelitos, uno por cada razón que se me ocurra para amarte.\\n\\nEsta casilla es una invitación a descubrirlos en persona.",kind:"✧"},
+ {title:"Una rosa para vos",body:"No hace falta una fecha especial para regalarte flores. Hoy te espera una rosa, porque sé que te gustan y porque me encanta verte sonreír.",kind:"🌹",extra:"Vale por una rosa real."},
+ {title:"Un antojo",body:"Una pausa dulce en medio de diciembre. Hoy elegís tus chocolates y yo me encargo del resto.",kind:"🍫"},
+ {title:"Cómo empezó todo",body:"Hoy quiero volver al principio: a cómo nos conocimos, a lo que pensé de vos y a ese momento en que empezaste a ser alguien tan importante para mí.\\n\\nCada foto nuestra me recuerda lo lindo que es seguir compartiendo la vida con vos, Gordita. ♥",kind:"♡",image:"fotos/foto-2.jpg"},
+ {title:"Abrir en un día difícil",body:"Si hoy no fue un buen día, quiero que recuerdes algo: no tenés que poder con todo, ni estar bien todo el tiempo. Estoy para acompañarte, escucharte y abrazarte. Te amo también en los días difíciles.",kind:"✉"},
+ {title:"Un detalle para vos",body:"Hoy hay un pequeño regalo para que tengas algo mío cerca incluso cuando no estemos juntos. ♥",kind:"🎁",extra:"Vale por el accesorio elegido."},
+ {title:"Nuestra noche",body:"Queda oficialmente invitada a una noche de películas, pochoclos, algo rico y muchos abrazos. Vos elegís la película; yo preparo el resto.",kind:"🎬"},
+ {title:"Te sigo eligiendo",body:"Después de más de dos años, sigo encontrando motivos para elegirte. Amo lo que construimos, nuestras pequeñas costumbres, nuestras risas y hasta esos momentos simples que terminan siendo mis favoritos. Gracias por ser vos.",kind:"♥"},
+ {title:"Una pequeña aventura",body:"¡Hoy hay búsqueda del tesoro! Primera pista: buscá donde guardamos algo que usamos para compartir momentos ricos.\\n\\nAgregá tus propias pistas y escondé una pequeña sorpresa.",kind:"🔎"},
+ {title:"Nuestro álbum",body:"Un mini recorrido por algunos de nuestros momentos favoritos. Esta foto es una pequeña parte de nuestra historia, y todavía nos quedan muchísimos recuerdos por crear.",kind:"📸",image:"fotos/foto-3.jpg"},
+ {title:"Buenos días, amor",body:"Hoy te espera un desayuno preparado con amor. No importa si es sencillo: lo importante es compartirlo con vos.",kind:"☀",extra:"Vale por un desayuno sorpresa."},
+ {title:"Un compañero",body:"Hay un nuevo compañero para abrazar cuando yo no esté cerca. Espero que te guste tanto como a mí me gustó elegirlo.",kind:"🧸",extra:"Vale por un peluche."},
+ {title:"Una cita especial",body:"Hoy tenemos una cita. Puede ser una merienda, un paseo o ese plan que hace rato queremos hacer. Lo importante es que sea tiempo para nosotros.",kind:"♡"},
+ {title:"Un poquito de dulzura",body:"Unos bombones para endulzar el día. Aunque, para ser sincero, mi parte favorita siempre va a ser compartirlos con vos.",kind:"🍬"},
+ {title:"Planes para nosotros",body:"Quiero seguir juntando momentos con vos. Hoy escribí algunos planes que me ilusiona cumplir juntos: lugares por conocer, comidas por probar, viajes y pequeñas aventuras.",kind:"✧"},
+ {title:"Una sorpresa para vos",body:"Hoy hay un regalo elegido pensando en vos y en las cosas que te gustan. Ojalá lo uses mucho. ♥",kind:"🎁",extra:"Vale por el accesorio especial."},
+ {title:"Lo que todavía nos espera",body:"Si algo deseo es que nos queden muchísimas primeras veces, viajes, domingos tranquilos, carcajadas, proyectos y recuerdos. Me hace feliz imaginar todo lo que todavía podemos vivir juntos.",kind:"✉"},
+ {title:"Feliz Navidad, mi amor",body:"Llegamos al último día, Gordita. Preparé este calendario para regalarte un poquito de ilusión cada día, pero la verdad es que el regalo más lindo para mí es compartir la vida con vos.\\n\\nGracias por estos más de dos años, por cada recuerdo y por todo lo que todavía nos queda por vivir. Te elegiría una y mil veces más.\\n\\nTe amo. ♥",kind:"🎄",extra:"Hoy te espera tu sorpresa final: rosas y un regalo preparado especialmente para vos."}
+];
+const icons = ["✉","🍫","📷","♡","♫","🍬","✧","🌹","🍫","♡","✉","🎁","🎬","♥","🔎","📸","☀","🧸","♡","🍬","✧","🎁","✉","🎄"];
+const today = new Date();
+const todayStart = new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const start = new Date(YEAR,11,1);
+const end = new Date(YEAR,11,24);
+const maxDay = today.getFullYear()===YEAR && today.getMonth()===11 ? Math.min(24,today.getDate()) : (todayStart<start?0:(todayStart>end?24:0));
+const openedKey = "nuestro-diciembre-opened-"+YEAR;
+let opened = JSON.parse(localStorage.getItem(openedKey)||"[]");
+const calendar = document.getElementById("calendar");
+const dateLabel = document.getElementById("dateLabel");
+dateLabel.textContent = today.toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
+function render(){
+ calendar.innerHTML="";
+ surprises.forEach((s,i)=>{
+   const n=i+1, canOpen=n<=maxDay, wasOpened=opened.includes(n);
+   const b=document.createElement("button");
+   b.className="day "+(!canOpen?"locked ":"")+(wasOpened?"opened ":"")+(n===maxDay&&!wasOpened?"today":"");
+   b.disabled=!canOpen;
+   b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span><span class="symbol">${canOpen?(wasOpened?"♥":icons[i]):"🔒"}</span><span class="label">${canOpen?s.title:"Una sorpresa"}</span><span class="state">${wasOpened?"Abierto":canOpen?"Abrir":"Próximamente"}</span>`;
+   if(canOpen)b.addEventListener("click",()=>openSurprise(n));
+   calendar.appendChild(b);
+ });
+ document.getElementById("progress").textContent=`${opened.length} de 24 sorpresas abiertas`;
+}
+function openSurprise(n){
+ const s=surprises[n-1];
+ document.getElementById("modalDay").textContent=`Día ${String(n).padStart(2,"0")} · diciembre`;
+ document.getElementById("modalTitle").textContent=s.title;
+ document.getElementById("modalBody").textContent=s.body.replaceAll("\\n","\n");
+ document.getElementById("modalExtra").textContent=s.extra||"Una sorpresa hecha especialmente para vos. ♥";
+ const img=document.getElementById("modalImage");img.innerHTML="";
+ if(s.image){const el=document.createElement("img");el.src=s.image;el.alt="Recuerdo de ustedes";el.onerror=()=>{el.style.display="none"};img.appendChild(el)}
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("done").onclick=()=>{if(!opened.includes(n)){opened.push(n);localStorage.setItem(openedKey,JSON.stringify(opened))}closeModal();render()};
+}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+document.getElementById("close").onclick=closeModal;
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+</script>
+</body>
+</html>
