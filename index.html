@@ -68,23 +68,63 @@ body:before{left:3vw;top:24vh}body:after{right:4vw;bottom:15vh;animation-delay:-
 .modal:before{content:"♡  ✦  ♡";display:block;color:#b36c78;letter-spacing:.45em;margin:0 0 12px}
 @media(max-width:650px){.grid{gap:10px}.day{min-height:125px;padding:17px 6px 10px}.day .num{margin-top:17px}.day:before{height:37px}.day:after{top:25px}}
 
+
+/* Navidad viva: bosque de arbolitos, nieve y luces */
+.garland{position:relative;z-index:2;text-align:center;white-space:nowrap;overflow:hidden;color:#f3c978;font-size:clamp(17px,3vw,25px);letter-spacing:.12em;text-shadow:0 0 9px #ffdf9a;animation:garlandGlow 2.8s ease-in-out infinite alternate;padding:8px 0 0}
+@keyframes garlandGlow{from{filter:brightness(.8)}to{filter:brightness(1.35)}}
+:root{--wine:#681f32;--wine2:#8b3048;--cream:#f4e6da;--paper:#fff8ef;--gold:#c99b62;--ink:#39232a;--muted:#d8b9ad;--line:#d8b9a4}
+html{min-height:100%;background:#681f32}
+body{min-height:100vh;color:#fff4e9;background:radial-gradient(ellipse at 50% -10%,#a3485b 0%,#792b40 34%,#501827 78%,#35101e 100%);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(2px 2px at 15% 20%,#fff8e8 45%,transparent 60%),radial-gradient(1.5px 1.5px at 78% 12%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 42% 72%,#fff8e8 45%,transparent 60%),radial-gradient(1px 1px at 90% 60%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 7% 86%,#fff8e8 45%,transparent 60%);background-size:240px 240px;animation:snowDrift 18s linear infinite}
+@keyframes snowDrift{to{background-position:0 240px,0 240px,0 240px,0 240px,0 240px}}
+.wrap{z-index:1}
+.hero{border:1px solid #d6ad78;background:linear-gradient(145deg,#3b1422ed,#76283eed 62%,#9a4655ed);box-shadow:0 22px 60px #21091377}
+.hero h1{ text-shadow:0 3px 18px #1e081055 }
+.pill{background:#ffffff12;border-color:#d8b47b88}
+.section-head h2{color:#fff1df}.section-head p,.note,.footer{color:#f0d4c7}
+.section-head:after{color:#f1c77e}
+.grid{gap:17px}
+.day{position:relative;isolation:isolate;overflow:visible;min-height:172px;padding:12px 8px 14px;border:1px solid #d9b57d;border-radius:20px;background:linear-gradient(160deg,#fff7e9,#f0d9c6);box-shadow:0 9px 25px #220b174d;color:#681f32;transition:transform .25s,filter .25s,box-shadow .25s}
+.day:before{content:"";position:absolute;z-index:-1;inset:auto 12% 9px;height:9px;border-radius:50%;background:#4c1b2b33;filter:blur(5px)}
+.day:after{content:"✦";position:absolute;top:8px;right:12px;color:#c99b62;background:transparent;box-shadow:none;font-size:17px;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+.day>*{position:relative;z-index:1}
+.day .num{margin:0;color:#88505a;font:10px Arial,sans-serif;letter-spacing:.18em}
+.day .symbol{display:block;font-size:clamp(48px,6vw,65px);line-height:1.1;color:initial;filter:drop-shadow(0 5px 3px #4b192b35);animation:treeSway 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes treeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3px)}}
+.day .label{font-size:13px;line-height:1.2;color:#5b2634;font-weight:bold;max-width:100%}
+.day .state{color:#986d55;font-size:9px;letter-spacing:.12em}
+.day:not(:disabled):hover{transform:translateY(-7px) scale(1.025);filter:brightness(1.06);box-shadow:0 16px 30px #1b07125e;border-color:#ffe0a2}
+.day:disabled{opacity:.77;background:linear-gradient(160deg,#e8d8ca,#d8c0b2)}
+.day:disabled .symbol{filter:grayscale(.3);opacity:.8}
+.day.today{outline:2px solid #f5d18c;outline-offset:4px}
+.day.opened{background:linear-gradient(160deg,#fff8e9,#f1dfc4)}
+.day.opened:after{content:"♥";color:#a43e56}
+.modal,.admin-panel{background:linear-gradient(160deg,#fffaf2,#f4e4d7);color:#39232a}
+.modal:before{content:"🎄  ✦  ♡  ✦  🎄";letter-spacing:.15em;color:#a54a5b}
+.admin-link{background:#fff7e9;color:#681f32;border-color:#d5ad72}
+.primary{background:#681f32}
+@media(max-width:650px){.day{min-height:145px}.day .symbol{font-size:48px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<div class="garland" aria-hidden="true">✦　●　✧　●　✦　●　✧　●　✦　●　✧　●　✦</div>
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">1 al 24 de diciembre · 2026</div>
     <h1>Nuestro diciembre <span class="heart">♥</span></h1>
     <div class="eyebrow" style="margin:4px 0 12px;font-size:12px;letter-spacing:.12em">Para mi Gordita</div>
-    <p>Para mi Gordita: preparé 24 sobres navideños, llenos de cartitas, regalitos y pequeños motivos para sonreír. Uno por día, hasta Navidad. ♥</p>
+    <p>Para mi Gordita: preparé 24 arbolitos navideños, llenos de cartitas, regalitos y pequeños motivos para sonreír. Tocá uno por día, hasta Navidad. ♥</p>
     <div class="counter">
       <div class="pill" id="dateLabel">Cargando fecha…</div>
       <div class="pill" id="progress">0 de 24 sorpresas abiertas</div>
     </div>
   </header>
   <section class="section-head">
-    <h2>24 sobres llenos de amor</h2>
-    <p>Cada sobre guarda una sorpresa navideña, una carta o un regalito. Abrí uno por día. ♥</p>
+    <h2>24 arbolitos llenos de sorpresas</h2>
+    <p>Tocá un arbolito para descubrir tu sorpresa. Uno por día, hasta Navidad. ♥</p>
   </section>
   <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
   <p class="note">Un pequeño recordatorio: cada día tiene su momento. Volvé mañana para descubrir la próxima sorpresa. <span style="color:#a34b5d">♥</span></p>
@@ -183,7 +223,7 @@ function render(){
    const b=document.createElement("button");
    b.className="day "+(!canOpen?"locked ":"")+(wasOpened?"opened ":"")+(n===maxDay&&!wasOpened?"today":"");
    b.disabled=!canOpen;
-   b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span><span class="symbol">${canOpen?(wasOpened?"♥":(s.kind||icons[i])):"🔒"}</span><span class="label">${canOpen?s.title:"Una sorpresa"}</span><span class="state">${adminMode?"Vista previa":wasOpened?"Abierto":canOpen?"Abrir":"Próximamente"}</span>`;
+   b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span><span class="symbol" aria-hidden="true">🎄</span><span class="label">${canOpen?s.title:"Una sorpresa"}</span><span class="state">${adminMode?"Vista previa":wasOpened?"♥ Descubierto":canOpen?"Tocar para abrir":"Próximamente · 🔒"}</span>`;
    if(canOpen)b.addEventListener("click",()=>openSurprise(n));
    calendar.appendChild(b);
  });
