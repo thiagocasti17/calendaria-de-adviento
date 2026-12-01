@@ -112,6 +112,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 body, button, a, .day, .admin-link, .close, .primary, .admin-save, .admin-secondary { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='42' viewBox='0 0 36 42'%3E%3Cpath d='M18 2 7 17h6L4 29h10v7h8v-7h10L23 17h6z' fill='%231f7545' stroke='%23f4e6da' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M18 3 18 35' stroke='%23d5ad72' stroke-width='1.2'/%3E%3Ccircle cx='18' cy='11' r='2.2' fill='%23f4cf72'/%3E%3Ccircle cx='11' cy='22' r='2' fill='%23d98c9d'/%3E%3Ccircle cx='25' cy='25' r='2' fill='%23f4cf72'/%3E%3Cpath d='M15 36h6v4h-6z' fill='%238b563d'/%3E%3C/svg%3E") 10 3, pointer; }
 input, textarea, select { cursor: text; }
 
+.modal-kind{text-align:center;font-size:56px;line-height:1.1;margin:2px 0 10px}
 </style>
 </head>
 <body>
@@ -138,6 +139,7 @@ input, textarea, select { cursor: text; }
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <article class="modal">
     <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="modal-kind" id="modalKind" aria-hidden="true"></div>
     <div class="dayno" id="modalDay"></div>
     <h2 id="modalTitle"></h2>
     <div id="modalImage"></div>
@@ -345,7 +347,7 @@ function render(){
    const b=document.createElement("button");
    b.className="day "+(!canOpen?"locked ":"")+(wasOpened?"opened ":"")+(n===maxDay&&!wasOpened?"today":"");
    b.disabled=!canOpen;
-   b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span><span class="symbol" aria-hidden="true">${s.kind||icons[i]||"🎁"}</span><span class="label">${canOpen?s.title:"Una sorpresa"}</span><span class="state">${adminMode?"Vista previa":wasOpened?"♥ Descubierto":canOpen?"Tocar para abrir":"Próximamente · 🔒"}</span>`;
+   b.innerHTML=`<span class="num">DÍA ${String(n).padStart(2,"0")}</span>${wasOpened?`<span class="symbol" aria-hidden="true">${s.kind||icons[i]||"🎁"}</span>`:""}<span class="label">${canOpen?s.title:"Una sorpresa"}</span><span class="state">${adminMode?"Vista previa":wasOpened?"♥ Descubierto":canOpen?"Tocar para abrir":"Próximamente · 🔒"}</span>`;
    if(canOpen)b.addEventListener("click",()=>openSurprise(n));
    calendar.appendChild(b);
  });
@@ -353,6 +355,7 @@ function render(){
 }
 function openSurprise(n){
  const s=surprises[n-1];
+ document.getElementById("modalKind").textContent=s.kind||icons[n-1]||"🎁";
  document.getElementById("modalDay").textContent=`Día ${String(n).padStart(2,"0")} · diciembre`;
  document.getElementById("modalTitle").textContent=s.title;
  document.getElementById("modalBody").textContent=s.body.replaceAll("\\n","\n");
