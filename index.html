@@ -131,6 +131,8 @@ input, textarea, select { cursor: text; }
 .day .seal{display:block;position:relative;width:48px;height:48px;border-radius:50%;margin:8px 0 6px;background:radial-gradient(circle at 35% 30%,#c4596f,#8a2f45 70%);box-shadow:0 6px 10px #4b192b40,inset 0 0 0 3px #e3b2a9aa}
 .day .seal:after{content:"\2665\FE0E";position:absolute;inset:0;display:grid;place-items:center;color:#fff1e8;font-size:22px}
 .day:disabled .seal{filter:grayscale(.45);opacity:.75}
+.together{margin:18px auto 0;font:italic 18px/1.4 Georgia,serif;color:#f6d9cf;min-height:25px}
+#xmasPill:empty{display:none}
 </style>
 </head>
 <body>
@@ -141,8 +143,10 @@ input, textarea, select { cursor: text; }
     <h1>Nuestro diciembre <span class="heart">♥</span></h1>
     <div class="eyebrow" style="margin:4px 0 12px;font-size:12px;letter-spacing:.12em">Para mi Gordita</div>
     <p>Para mi Gordita: preparé 24 arbolitos navideños, llenos de cartitas, regalitos y pequeños motivos para sonreír. Tocá uno por día, hasta Navidad. ♥</p>
+    <div class="together" id="together"></div>
     <div class="counter">
       <div class="pill" id="dateLabel">7 de diciembre de 2026</div>
+      <div class="pill" id="xmasPill"></div>
       <div class="pill" id="progress">6 de 24 sorpresas abiertas</div>
     </div>
   </header>
@@ -383,6 +387,7 @@ function openSurprise(n){
  const img=document.getElementById("modalImage");img.innerHTML="";
  if(s.image){const el=document.createElement("img");el.src=s.image;el.alt="Recuerdo de ustedes";el.onerror=()=>{el.style.display="none"};img.appendChild(el)}
  document.getElementById("overlay").classList.add("show");
+ if(n===8)setTimeout(celebrate,250);
  document.getElementById("done").textContent=adminMode?"Cerrar vista previa":"Guardar este recuerdo ♥";
  document.getElementById("done").onclick=()=>{if(!adminMode&&!opened.includes(n)){opened.push(n);localStorage.setItem(openedKey,JSON.stringify(opened))}closeModal();render()};
 }
@@ -409,146 +414,68 @@ document.getElementById("removeImage").onclick=()=>{pendingImage="";editImagePre
 document.getElementById("saveDay").onclick=()=>{const i=Number(editDay.value)-1;const item=surprises[i];item.title=document.getElementById("editTitle").value.trim()||`Sorpresa del día ${i+1}`;item.body=document.getElementById("editBody").value;item.extra=document.getElementById("editExtra").value;item.kind=document.getElementById("editKind").value.trim()||icons[i];if(pendingImage!==null){if(pendingImage==="")delete item.image;else item.image=pendingImage}persistEdits();document.getElementById("adminStatus").textContent=`Día ${i+1} guardado en este navegador.`;loadEditor()};
 document.getElementById("previewDay").onclick=()=>{const i=Number(editDay.value);adminOverlay.classList.remove("show");openSurprise(i)};
 document.getElementById("exitAdmin").onclick=()=>{adminMode=false;sessionStorage.removeItem("nuestro-diciembre-admin-2026");adminOverlay.classList.remove("show");render()};
-document.getElementById("exportPage").onclick=()=>{const root=document.documentElement.cloneNode(true);root.querySelectorAll(".overlay").forEach(o=>o.classList.remove("show"));const st=root.querySelector("#adminStatus");if(st)st.textContent="";const ab=root.querySelector("#adminAccess");if(ab)ab.style.display="none";const html=root.outerHTML;const data=JSON.stringify(surprises,null,2);const updated=html.replace(/const INITIAL_SURPRISES = \[.*?\n\];/s,()=>`const INITIAL_SURPRISES = ${data};`);const blob=new Blob(["<!DOCTYPE html>\n"+updated],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="index.html";a.click();URL.revokeObjectURL(url);document.getElementById("adminStatus").textContent="HTML actualizado descargado. Subilo a Netlify para publicar los cambios."};
+document.getElementById("exportPage").onclick=()=>{const root=document.documentElement.cloneNode(true);root.querySelectorAll(".overlay").forEach(o=>o.classList.remove("show"));const st=root.querySelector("#adminStatus");if(st)st.textContent="";const ab=root.querySelector("#adminAccess");if(ab)ab.style.display="none";root.querySelectorAll("#snow,#burst,#nl-badge-frame").forEach(e=>e.remove());root.querySelectorAll('script[src*="/.netlify/"]').forEach(e=>e.remove());["together","xmasPill"].forEach(id=>{const e=root.querySelector("#"+id);if(e)e.textContent=""});const html=root.outerHTML;const data=JSON.stringify(surprises,null,2);const updated=html.replace(/const INITIAL_SURPRISES = \[.*?\n\];/s,()=>`const INITIAL_SURPRISES = ${data};`);const blob=new Blob(["<!DOCTYPE html>\n"+updated],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="index.html";a.click();URL.revokeObjectURL(url);document.getElementById("adminStatus").textContent="HTML actualizado descargado. Subilo a Netlify para publicar los cambios."};
+
+
+/* ---- Extras: contador juntos, cuenta regresiva, nieve y festejo ---- */
+const TOGETHER_START={y:2022,m:12,d:8};
+function plural(n,u,p){return n+" "+(n===1?u:p)}
+function updateDates(){
+ const t=new Date(),Y=t.getFullYear(),M=t.getMonth()+1,D=t.getDate();
+ let y=Y-TOGETHER_START.y,m=M-TOGETHER_START.m,d=D-TOGETHER_START.d;
+ if(d<0){m--;d+=new Date(Y,M-1,0).getDate()}
+ if(m<0){y--;m+=12}
+ const el=document.getElementById("together");
+ if(el){
+  if(y>0&&m===0&&d===0)el.textContent="¡Hoy cumplimos "+plural(y,"año","años")+" juntos! ♥";
+  else{const parts=[];if(y>0)parts.push(plural(y,"año","años"));if(m>0)parts.push(plural(m,"mes","meses"));if(d>0)parts.push(plural(d,"día","días"));
+   el.textContent=parts.length?"Llevamos "+(parts.length>1?parts.slice(0,-1).join(", ")+" y "+parts[parts.length-1]:parts[0])+" juntos ♥":""}
+ }
+ const x=document.getElementById("xmasPill");
+ if(x){
+  const days=Math.round((new Date(Y,11,25)-new Date(Y,t.getMonth(),D))/86400000);
+  x.textContent=days>1?"Faltan "+days+" días para Navidad":days===1?"¡Mañana es Navidad!":days===0?"¡Hoy es Navidad!":"";
+ }
+}
+updateDates();setInterval(updateDates,60000);
+
+(function(){
+ const old=document.getElementById("snow");if(old)old.remove();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.id="snow";c.setAttribute("aria-hidden","true");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2";
+ document.body.appendChild(c);
+ const x=c.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);let w,h,f=[];
+ function mk(r){return{x:Math.random()*w,y:r?Math.random()*h:-8,r:Math.random()*2.2+.8,v:Math.random()*.7+.35,d:Math.random()*6.28,s:Math.random()*.012+.004,a:Math.random()*.35+.25}}
+ function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(70,Math.floor(w/20));while(f.length<n)f.push(mk(true));f.length=n}
+ function tick(){x.clearRect(0,0,w,h);x.fillStyle="#fff";for(const p of f){p.y+=p.v;p.d+=p.s;p.x+=Math.sin(p.d)*.35;if(p.y>h+8){Object.assign(p,mk(false))}x.globalAlpha=p.a;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}requestAnimationFrame(tick)}
+ addEventListener("resize",size);size();tick();
+})();
+
+function celebrate(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const old=document.getElementById("burst");if(old)old.remove();
+ const c=document.createElement("canvas");c.id="burst";c.setAttribute("aria-hidden","true");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30";
+ document.body.appendChild(c);
+ const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;c.width=w*dpr;c.height=h*dpr;
+ const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
+ const colors=["#e6b5aa","#c4596f","#f3c978","#fff5e9","#d98aa0","#b8324f"];
+ let ps=[];const t0=performance.now();
+ function add(){const heart=Math.random()<.6;ps.push({x:Math.random()*w,y:-20,vx:(Math.random()-.5)*1.6,vy:Math.random()*2.2+1.8,r:Math.random()*6.28,vr:(Math.random()-.5)*.12,s:heart?Math.random()*7+7:Math.random()*4+4,c:colors[Math.floor(Math.random()*colors.length)],heart})}
+ function heartPath(s){x.beginPath();x.moveTo(0,-.35*s);x.bezierCurveTo(0,-.9*s,-s,-.9*s,-s,-.2*s);x.bezierCurveTo(-s,.4*s,-.3*s,.7*s,0,s);x.bezierCurveTo(.3*s,.7*s,s,.4*s,s,-.2*s);x.bezierCurveTo(s,-.9*s,0,-.9*s,0,-.35*s);x.fill()}
+ function frame(now){
+  x.clearRect(0,0,w,h);
+  if(now-t0<2800){add();add();add()}
+  ps=ps.filter(p=>p.y<h+30);
+  for(const p of ps){p.x+=p.vx+Math.sin(p.y/40)*.4;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.heart)heartPath(p.s);else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()}
+  if(now-t0<2800||ps.length)requestAnimationFrame(frame);else c.remove();
+ }
+ requestAnimationFrame(frame);
+}
 
 render();
 </script>
 
 
-<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="af3b74c4-f92a-47d0-b70e-ff11a1d6c808" data-app-host="app.netlify.com" data-account-tier="free"></script>
-<iframe id="nl-badge-frame" title="Powered by Netlify" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;style&gt;
-    :root{--nl-vw:1600px;--nl-vh:739px}
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:transparent;overflow:hidden}
-    body{display:flex;align-items:flex-end;justify-content:flex-end;height:100vh;
-      padding:8px 18px 18px 8px;
-      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#f4f9f9;-webkit-font-smoothing:antialiased}
-    .nl-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:max-content;max-width:calc(var(--nl-vw,100vw) - 26px)}
-    button{font-family:inherit;cursor:pointer}
-    :focus-visible{outline:2px solid #32e6e2;outline-offset:2px;border-radius:6px}
-    .nl-icon-btn{position:relative;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;background:transparent;color:#d5e3e6;transition:background .15s ease,color .15s ease}
-    .nl-icon-btn:hover{background:rgba(255,255,255,0.08);color:#f4f9f9}
-    .nl-tap::after{content:&quot;&quot;;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:max(100%,44px);height:max(100%,44px)}
-    @keyframes nl-rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
-  
-      .nl-card{position:relative;display:none;width:min(340px,calc(var(--nl-vw,100vw) - 26px));max-height:calc(var(--nl-vh,100vh) - 84px);overflow-y:auto;background:linear-gradient(180deg,#132832 0%,#0e1e25 100%);border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:18px;transform-origin:bottom right;animation:nl-rise .3s cubic-bezier(.34,1.4,.4,1) both}
-      .nl-card.open{display:block}
-      .nl-card-close{position:absolute;top:10px;right:10px}
-      .nl-card h2{margin:0;padding-right:30px;font-size:16px;font-weight:750;letter-spacing:-0.015em;line-height:1.35}
-      .nl-card h2 em{font-style:normal;background:linear-gradient(90deg,#32e6e2,#4d7cfe,#9a6bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-      .nl-card p{margin:8px 0 0;font-size:12.5px;color:#d5e3e6}
-      .nl-prompt{position:relative;margin-top:14px;background:#10222b;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:10px 12px;transition:border-color .15s ease,box-shadow .15s ease}
-      .nl-prompt:focus-within{border-color:#05bdba;box-shadow:0 0 0 3px rgba(5,189,186,0.18)}
-      .nl-prompt textarea{display:block;width:100%;height:38px;resize:none;border:0;outline:none;background:transparent;color:#f4f9f9;font:inherit;font-size:13px;line-height:19px;padding:0 28px 0 0}
-      .nl-prompt textarea::placeholder{color:#a9bdc2}
-      .nl-send{position:absolute;right:9px;bottom:9px;width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#05bdba;color:#02191b;transition:background .15s ease}
-      .nl-send:hover{background:#32e6e2}
-      @media (pointer: coarse){
-        .nl-prompt textarea{font-size:16px;line-height:21px;height:42px}
-      }
-      .nl-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#a9bdc2}
-      .nl-or::before,.nl-or::after{content:&quot;&quot;;flex:1;height:1px;background:rgba(255,255,255,0.09)}
-      .nl-drop{display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;background:#1b3a45;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:#cfe0e3;transition:background .15s ease,color .15s ease,border-color .15s ease}
-      .nl-drop:hover{background:#224753;color:#f4f9f9;border-color:rgba(50,230,226,0.3)}
-      .nl-drop .nl-arrow{transition:transform .18s cubic-bezier(.34,1.4,.4,1)}
-      .nl-drop:hover .nl-arrow{transform:translateX(3px)}
-      .nl-badge{display:flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg,#142b34,#0e1e25);color:#f4f9f9;border-radius:999px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;letter-spacing:0.01em;transition:border-color .2s ease}
-      .nl-badge:hover{border-color:rgba(50,230,226,0.26)}
-      .nl-hide{display:block;width:100%;margin-top:10px;border:0;background:transparent;color:#a9bdc2;font-size:11.5px;font-weight:600;padding:4px;border-radius:8px;transition:color .15s ease}
-      .nl-hide:hover{color:#d5e3e6;text-decoration:underline}
-      .nl-badge-label{color:#d5e3e6;font-weight:500}
-      .nl-badge-brand{font-weight:750}
-    &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-      &lt;div class=&quot;nl-wrap&quot;&gt;
-        &lt;section class=&quot;nl-card&quot; id=&quot;nl-card&quot; aria-label=&quot;Build your own site on Netlify&quot;&gt;
-          &lt;button type=&quot;button&quot; class=&quot;nl-icon-btn nl-tap nl-card-close&quot; id=&quot;nl-card-close&quot; aria-label=&quot;Close&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-          &lt;h2&gt;&lt;em&gt;Build your own site with Netlify&lt;/em&gt;&lt;/h2&gt;
-          &lt;p&gt;Describe what you want, and an AI agent designs, builds and deploys it in minutes.&lt;/p&gt;
-          &lt;form class=&quot;nl-prompt&quot; action=&quot;https://app.netlify.com/start&quot; method=&quot;get&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;textarea name=&quot;prompt&quot; rows=&quot;2&quot; required maxlength=&quot;300&quot; autocomplete=&quot;off&quot;
-                      enterkeyhint=&quot;go&quot;
-                      placeholder=&quot;A shop for my handmade surfboards&amp;hellip;&quot;
-                      aria-label=&quot;Describe the site you want to build&quot;&gt;&lt;/textarea&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;nl-send nl-tap&quot; aria-label=&quot;Build this site&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 12.75v-9.5M3.9 7.35 8 3.25l4.1 4.1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_source&quot; value=&quot;netlify_badge&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_campaign&quot; value=&quot;loops&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_medium&quot; value=&quot;owned&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_content&quot; value=&quot;prompt&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_id&quot; value=&quot;af3b74c4-f92a-47d0-b70e-ff11a1d6c808&quot;&gt;
-            
-          &lt;/form&gt;
-          &lt;div class=&quot;nl-or&quot;&gt;&lt;span&gt;or&lt;/span&gt;&lt;/div&gt;
-          &lt;a class=&quot;nl-drop&quot; href=&quot;https://app.netlify.com/drop?utm_source=netlify_badge&amp;utm_campaign=loops&amp;utm_medium=owned&amp;utm_content=drop&amp;utm_id=af3b74c4-f92a-47d0-b70e-ff11a1d6c808&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;span&gt;Drop a site you already have&lt;/span&gt;&lt;span class=&quot;nl-arrow&quot; aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;
-          &lt;/a&gt;
-          
-        &lt;/section&gt;
-        &lt;button type=&quot;button&quot; class=&quot;nl-badge&quot; id=&quot;nl-badge&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nl-card&quot;
-                aria-label=&quot;Powered by Netlify — build your own site&quot;&gt;
-          &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;-45.625 -47.625 456.25 456.25&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M122.608 207.222V298.975C122.608 301.415 123.574 303.775 125.317 305.518L177.467 357.668C181.06 361.261 186.932 361.261 190.525 357.668L232.675 315.519C236.268 311.926 236.268 306.053 232.675 302.434L133.119 202.878C129.231 198.99 122.608 201.726 122.608 207.222Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M232.675 44.8449L190.525 2.69468C186.932 -0.898228 181.06 -0.898228 177.467 2.69468L125.317 54.846C123.574 56.5889 122.608 58.922 122.608 61.362V153.115C122.608 158.584 129.231 161.346 133.119 157.459L232.675 57.9031C236.268 54.3101 236.268 48.4385 232.675 44.8187V44.8449Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M307.482 126.543L151.056 174.243C145.238 176.012 145.238 184.243 151.056 186.013L307.482 233.713C310.726 234.705 314.319 233.82 316.706 231.407L361.483 186.629C365.076 183.036 365.076 177.165 361.483 173.545L316.706 128.767C314.292 126.354 310.753 125.469 307.482 126.462V126.515V126.543Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path d=&quot;M48.6878 131.481L6.52195 173.647C2.91992 177.249 2.91992 183.089 6.52195 186.691L48.6883 228.857C52.2903 232.459 58.1302 232.459 61.7322 228.857L103.898 186.691C107.5 183.089 107.5 177.249 103.898 173.647L61.7317 131.481C58.1297 127.879 52.2899 127.879 48.6878 131.481Z&quot; fill=&quot;white&quot;/&gt;&lt;/svg&gt;
-          &lt;span&gt;&lt;span class=&quot;nl-badge-label&quot;&gt;Powered by&lt;/span&gt; &lt;span class=&quot;nl-badge-brand&quot;&gt;Netlify&lt;/span&gt;&lt;/span&gt;
-        &lt;/button&gt;
-      &lt;/div&gt;
-      &lt;script&gt;
-        
-    function nlSend(){
-      var wrap=document.querySelector('.nl-wrap'),boxes=[];
-      for(var i=0;i&lt;wrap.children.length;i++){
-        var c=wrap.children[i];
-        if(!c.offsetWidth||!c.offsetHeight)continue;
-        boxes.push({x:c.offsetLeft-wrap.offsetLeft+8,
-                    y:c.offsetTop-wrap.offsetTop+8,
-                    w:c.offsetWidth,h:c.offsetHeight});
-      }
-      parent.postMessage({nlHud:'resize',
-        width:wrap.offsetWidth+26,
-        height:wrap.offsetHeight+26,
-        boxes:boxes},'*');
-    }
-    function nlSendSoon(){requestAnimationFrame(nlSend);}
-    window.addEventListener('load',nlSend);
-    window.addEventListener('message',function(e){
-      if(e.source!==parent||!e.data||e.data.nlHud!=='viewport')return;
-      var s=document.documentElement.style;
-      s.setProperty('--nl-vw',e.data.w+'px');
-      s.setProperty('--nl-vh',e.data.h+'px');
-      document.documentElement.classList.toggle('nl-narrow',e.data.w&lt;600);
-      nlSendSoon();
-    });
-    var nlCoarse=window.matchMedia('(pointer: coarse)').matches;
-    function nlSubmit(form){
-      if(form.requestSubmit)return form.requestSubmit();
-      if(form.checkValidity&amp;&amp;!form.checkValidity())
-        return form.reportValidity&amp;&amp;form.reportValidity();
-      form.submit();
-    }
-  
-        var badge=document.getElementById('nl-badge'),card=document.getElementById('nl-card'),
-            box=card.querySelector('textarea');
-        function setOpen(open){
-          card.classList.toggle('open',open);
-          badge.setAttribute('aria-expanded',open?'true':'false');
-          nlSendSoon();
-          if(open&amp;&amp;!nlCoarse)box.focus();
-        }
-        box.addEventListener('keydown',function(e){
-          if(e.key==='Enter'&amp;&amp;!e.shiftKey){e.preventDefault();nlSubmit(box.form);}
-        });
-        badge.addEventListener('click',function(){setOpen(!card.classList.contains('open'));});
-        document.getElementById('nl-card-close').addEventListener('click',function(){setOpen(false);badge.focus();});
-        document.addEventListener('keydown',function(e){
-          if(e.key==='Escape'&amp;&amp;card.classList.contains('open')){setOpen(false);badge.focus();}
-        });
-        card.addEventListener('click',function(e){
-          if(e.target.closest('#nl-hide'))parent.postMessage({nlHud:'state',value:'hidden'},'*');
-        });
-      &lt;/script&gt;
-    &lt;/body&gt;&lt;/html&gt;" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 197px; height: 64px; clip-path: path(&quot;M 3 3 H 184 V 51 H 3 Z&quot;);" data-nl-ready="1"></iframe>
-<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="af3b74c4-f92a-47d0-b70e-ff11a1d6c808" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body></html>
